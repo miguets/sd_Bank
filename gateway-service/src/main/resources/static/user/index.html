@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Monedero — Usuario</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/app.css?v=20260112" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">B</div>
+        <div>
+          <h1>Monedero electrónico</h1>
+          <p>Panel de usuario</p>
+        </div>
+      </div>
+
+      <div class="chips">
+        <span class="chip"><span id="dotSession" class="dot"></span> <span id="sessionTxt">Verificando…</span></span>
+        <span class="chip">CURP: <b id="curpTxt">—</b></span>
+        <span class="chip">Rol: <b id="roleTxt">—</b></span>
+        <a id="adminLink" class="btn ghost" href="/admin/" style="display:none;">Admin</a>
+        <button id="logoutBtn" class="btn danger">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <div class="section-title">
+          <h2>Resumen</h2>
+          <span>Saldo y acciones rápidas</span>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi" style="flex:1;">
+            <div class="meta">Saldo actual</div>
+            <div id="balanceTxt" class="value">$0.00</div>
+            <div class="meta">Última actualización: <span id="balanceAt">—</span></div>
+          </div>
+        </div>
+
+        <hr class="sep" />
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn primary" id="refreshBalBtn">Actualizar saldo</button>
+          <button class="btn" id="refreshTxBtn">Actualizar historial</button>
+        </div>
+
+        <p class="help" style="margin-top:10px;">
+          Nota: si ves <b>PENDING</b> puede tardar unos segundos (procesamiento asíncrono).
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h2>Acciones</h2>
+          <span>Depósito, retiro y transferencia</span>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card" style="padding:14px;background:rgba(255,255,255,.04)">
+            <h2 style="margin:0 0 6px;font-size:13px;">Depósito</h2>
+            <p class="help" style="margin:0 0 10px;">Agrega fondos a tu cuenta.</p>
+
+            <form id="depositForm">
+              <label for="depAmount">Monto (MXN)</label>
+              <input class="input" id="depAmount" placeholder="100" inputmode="decimal" required />
+              <button class="btn primary" type="submit" style="margin-top:12px;">Depositar</button>
+            </form>
+          </div>
+
+          <div class="card" style="padding:14px;background:rgba(255,255,255,.04)">
+            <h2 style="margin:0 0 6px;font-size:13px;">Retiro</h2>
+            <p class="help" style="margin:0 0 10px;">Retira fondos de tu cuenta.</p>
+
+            <form id="withdrawForm">
+              <label for="wdAmount">Monto (MXN)</label>
+              <input class="input" id="wdAmount" placeholder="50" inputmode="decimal" required />
+              <button class="btn" type="submit" style="margin-top:12px;">Retirar</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card" style="padding:14px;background:rgba(255,255,255,.04);margin-top:12px;">
+          <h2 style="margin:0 0 6px;font-size:13px;">Transferencia</h2>
+          <p class="help" style="margin:0 0 10px;">Envía dinero a otra CURP.</p>
+
+          <form id="transferForm" class="grid cols-2" style="align-items:end;">
+            <div>
+              <label for="toCurp">CURP destino</label>
+              <input class="input" id="toCurp" maxlength="18" placeholder="BBBB000000HBBBBBB00" required />
+            </div>
+            <div>
+              <label for="trAmount">Monto (MXN)</label>
+              <input class="input" id="trAmount" placeholder="25" inputmode="decimal" required />
+            </div>
+            <div>
+              <button class="btn primary" type="submit">Enviar</button>
+            </div>
+          </form>
+
+          <p class="help" style="margin:10px 0 0;">
+            Tip: el historial puede tardar unos segundos en actualizarse.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="section-title">
+        <h2>Historial de transacciones</h2>
+        <span>Movimientos recientes</span>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;justify-content:flex-end;margin-bottom:12px;">
+        <div style="min-width:160px;">
+          <label for="limitTx">Límite</label>
+          <input class="input" id="limitTx" value="25" inputmode="numeric" />
+        </div>
+        <button class="btn" id="refreshTxBtn2">Actualizar historial</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Monto</th>
+              <th>Status</th>
+              <th>Referencia</th>
+            </tr>
+          </thead>
+          <tbody id="txBody">
+            <tr><td colspan="5" style="color:rgba(234,240,255,.65)">Cargando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js?v=20260112"></script>
+  <script src="/user/user.js?v=20260112"></script>
+</body>
+</html>

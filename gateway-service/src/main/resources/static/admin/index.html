@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Monedero — Admin</title>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/app.css?v=20260112" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">B</div>
+        <div>
+          <h1>Monedero electrónico</h1>
+          <p>Panel de administración</p>
+        </div>
+      </div>
+
+      <div class="chips">
+        <span class="chip"><span id="dotAdmin" class="dot"></span> <span id="adminTxt">Verificando…</span></span>
+        <span class="chip">CURP: <b id="curpAdmin">—</b></span>
+        <span class="chip">Rol: <b id="roleAdmin">—</b></span>
+        <a class="btn ghost" href="/user/">Ir a usuario</a>
+        <button id="logoutBtn" class="btn danger">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="section-title"><h2>Total</h2><span>Resumen global</span></div>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="meta">Fondos totales</div>
+            <div class="value" id="totalMoney">$0.00</div>
+            <div class="meta">Fuente: /api/admin/total</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><h2>Usuarios</h2><span>Conteo</span></div>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="meta">Total usuarios</div>
+            <div class="value" id="totalUsers">—</div>
+            <div class="meta">Incluye USER/ADMIN</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><h2>Acciones</h2><span>Operación rápida</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn primary" id="refreshAllBtn">Refrescar</button>
+          <button class="btn" id="refreshUsersBtn">Usuarios</button>
+        </div>
+        <p class="help" style="margin-top:10px;">
+          Selecciona un usuario para ver su historial.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:16px;">
+      <div class="card">
+        <div class="section-title">
+          <h2>Lista de usuarios</h2>
+          <span>Buscar y seleccionar</span>
+        </div>
+
+        <div class="grid cols-2">
+          <div>
+            <label for="searchCurp">Buscar CURP</label>
+            <input id="searchCurp" class="input" placeholder="AAAA000101HDFBBB08" />
+          </div>
+          <div>
+            <label for="usersLimit">Límite</label>
+            <input id="usersLimit" class="input" value="100" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>CURP</th>
+                <th>Saldo</th>
+                <th>Rol</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+              <tr><td colspan="3" style="color:rgba(234,240,255,.65)">Cargando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <h2>Historial de usuario</h2>
+          <span id="selectedUser">Selecciona un usuario</span>
+        </div>
+
+        <div class="grid cols-2" style="align-items:end;">
+          <div>
+            <label for="txLimit">Límite</label>
+            <input id="txLimit" class="input" value="50" inputmode="numeric" />
+          </div>
+          <div>
+            <button class="btn" id="refreshUserTxBtn">Actualizar historial</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Tipo</th>
+                <th>Monto</th>
+                <th>Status</th>
+                <th>Referencia</th>
+              </tr>
+            </thead>
+            <tbody id="userTxBody">
+              <tr><td colspan="5" style="color:rgba(234,240,255,.65)">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="help" style="margin-top:10px;">
+          Si aparece error “requires an index”, crea el índice compuesto en Firestore (te lo da el log).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js?v=20260112"></script>
+  <script src="/admin/admin.js?v=20260112"></script>
+</body>
+</html>

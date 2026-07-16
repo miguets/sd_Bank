@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Monedero — Acceso</title>
+
+  <!-- favicon -->
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="stylesheet" href="/assets/app.css?v=20260112" />
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">B</div>
+        <div>
+          <h1>Monedero electrónico</h1>
+          <p>Acceso seguro (CURP + contraseña)</p>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip"><span class="dot"></span> Sin sesión</span>
+      </div>
+    </div>
+
+    <div class="card" style="max-width:720px;margin:0 auto;">
+      <div class="section-title">
+        <h2>Iniciar sesión</h2>
+        <span>La CURP debe tener 18 caracteres</span>
+      </div>
+
+      <div class="grid cols-2">
+        <div>
+          <h2 style="margin:0 0 8px;font-size:13px;">Login</h2>
+
+          <form id="loginForm">
+            <label for="lCurp">CURP</label>
+            <input class="input" id="lCurp" autocomplete="username" maxlength="18" required />
+
+            <label for="lPass">Contraseña</label>
+            <input class="input" id="lPass" type="password" autocomplete="current-password" required />
+
+            <div style="display:flex;gap:10px;align-items:center;margin-top:12px;">
+              <button class="btn primary" type="submit">Entrar</button>
+            </div>
+
+            <p class="help" style="margin-top:10px;">
+              Se guarda la sesión localmente (token) hasta que cierres sesión.
+            </p>
+          </form>
+        </div>
+
+        <div>
+          <h2 style="margin:0 0 8px;font-size:13px;">Registro</h2>
+
+          <form id="regForm">
+            <label for="rCurp">CURP</label>
+            <input class="input" id="rCurp" autocomplete="username" maxlength="18" required />
+
+            <label for="rPass">Contraseña</label>
+            <input class="input" id="rPass" type="password" autocomplete="new-password" required />
+
+            <button class="btn" type="submit" style="margin-top:12px;">Crear cuenta</button>
+
+            <p class="help" style="margin-top:10px;">
+              Recomendación: usa una contraseña larga. (El backend aplica validaciones.)
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/assets/app.js?v=20260112"></script>
+  <script src="/user/login.js?v=20260112"></script>
+</body>
+</html>
